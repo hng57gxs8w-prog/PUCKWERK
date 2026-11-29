@@ -1,9 +1,12 @@
 /* ==========================================================================
-   PUCKWERK – Shopify Theme 5.0
-   Näher am vollen CI: Ringe, Kupferlinien und Pillen-Buttons wie im Handbuch,
-   Kopf- und Fußzeile dunkel mit weißem Logo, der restliche Inhalt hell.
-   Weiterhin keine gezeichneten Fotos, keine Scroll-Animationen – Dekoration
-   ist immer abstrakt (Kreise, Linien), nie eine erfundene Produktabbildung.
+   PUCKWERK – Shopify Theme 6.0
+   Typografie als Hauptdarsteller: eine sehr große Überschrift trägt den Hero,
+   kein Foto nötig. Ein Signatur-Moment statt vieler Effekte: Das Ring-Motiv
+   zeichnet sich einmal beim Laden, Abschnitte ziehen beim Scrollen je eine
+   Kupferlinie auf – immer dieselbe ruhige Bewegung, nie Loop oder Rauschen.
+   Ohne JavaScript und bei „Bewegung reduzieren" ist alles sofort sichtbar.
+   Weiterhin keine gezeichneten/erfundenen Fotos, Kopf- und Fußzeile dunkel
+   mit weißem Logo, der restliche Inhalt hell.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -133,10 +136,26 @@ p { margin: 0 0 1em; }
 .hero--split .hero__grid { text-align: left; }
 .hero__content { max-width: 560px; margin: 0 auto; }
 .hero--split .hero__content { margin: 0; }
-.hero__rings { position: absolute; z-index: 0; top: 50%; left: 50%; width: clamp(240px, 60vw, 780px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
-.hero__rings span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: .14; }
-.hero__rings span:nth-child(2) { inset: 10%; opacity: .1; }
-.hero__rings span:nth-child(3) { inset: 20%; opacity: .07; }
+.hero:not(.hero--split) .hero__content { max-width: 900px; }
+.hero:not(.hero--split) .hero__heading { font-size: var(--fs-hero); line-height: .98; letter-spacing: -.015em; }
+
+/* Ring-Motiv: ohne JavaScript ein ruhiges, statisches Wasserzeichen (wie bisher). */
+.hero__rings { position: absolute; z-index: 0; top: 50%; left: 50%; width: clamp(240px, 60vw, 780px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
+.hero__rings circle { fill: none; stroke: var(--accent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.hero__rings .r1 { opacity: .16; }
+.hero__rings .r2 { opacity: .12; }
+.hero__rings .r3 { opacity: .09; }
+.hero__rings .r4 { opacity: .07; }
+
+/* Mit JavaScript: Ringe zeichnen sich einmal, Text hebt sich leicht an – dann ruht alles. */
+.hero.is-armed .hero__rings circle { stroke-dashoffset: var(--len); transition: none; }
+.hero.is-playing .hero__rings circle { stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.3, .7, .3, 1) var(--delay, 0s); }
+.hero.is-armed .hero__kicker, .hero.is-armed .hero__heading, .hero.is-armed .hero__text, .hero.is-armed .hero__content .btn-row {
+  opacity: 0; transform: translateY(10px); transition: none;
+}
+.hero.is-playing .hero__kicker, .hero.is-playing .hero__heading, .hero.is-playing .hero__text, .hero.is-playing .hero__content .btn-row {
+  opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s), transform .6s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s);
+}
 @media (min-width: 750px) {
   .hero--split .hero__grid { grid-template-columns: 1fr 1fr; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   .hero--split.hero--reverse .hero__grid { direction: rtl; }
@@ -149,6 +168,15 @@ p { margin: 0 0 1em; }
 .hero:not(.hero--split) .btn-row { justify-content: center; }
 .hero__media { border-radius: var(--radius); overflow: hidden; }
 .hero__img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---------- Scroll-Reveal (progressive enhancement) ----------
+   Ohne JavaScript bleiben .reveal-ready/.reveal-line-ready ungesetzt (sie werden
+   ausschließlich per JS vergeben) – Inhalte sind dann immer normal sichtbar. */
+.section-divider { height: 1px; background: var(--accent); margin-bottom: 28px; }
+.reveal-line-ready { transform: scaleX(0); transform-origin: left; transition: none; }
+.reveal-line-ready.is-in { transform: scaleX(1); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.reveal-ready { opacity: 0; transform: translateY(16px); transition: none; }
+.reveal-ready.is-in { opacity: 1; transform: none; transition: opacity .55s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s), transform .55s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s); }
 
 /* ---------- Kategorien ---------- */
 .cat-grid { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: repeat(2, 1fr); }

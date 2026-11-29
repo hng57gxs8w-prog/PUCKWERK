@@ -5,11 +5,11 @@ Siebträger-Zubehör für Home-Baristas. *Dein Espresso. Endlich so gut wie im C
 ## Inhalt
 | Datei / Ordner | Was |
 |---|---|
-| `PUCKWERK-Shopify-Theme.zip` | Shopify-Theme 5.0, fertig zum Hochladen |
+| `PUCKWERK-Shopify-Theme.zip` | Shopify-Theme 6.0, fertig zum Hochladen |
 | `theme/` | Quellcode des Themes (Online Store 2.0) |
 | `ci/vorschau-shop-startseite.png` | Vorschau der Startseite mit Beispielprodukten |
 | `PUCKWERK-CI.zip` | CI-Handbuch + alle Logo-Dateien zum Weitergeben |
-| `ci/PUCKWERK-CI-Handbuch.html` | Corporate-Design-Handbuch (im Browser öffnen, als PDF druckbar). Kapitel 08 „Shop-Startseite" zeigt den aktuellen Seitenaufbau von Theme 5.0. |
+| `ci/PUCKWERK-CI-Handbuch.html` | Corporate-Design-Handbuch (im Browser öffnen, als PDF druckbar). Kapitel 08 „Shop-Startseite" zeigt den aktuellen Seitenaufbau von Theme 6.0. |
 | `ci/logos/` | Logos als SVG (Schrift in Pfade umgewandelt) und PNG; `…-gravur-schwarz.svg` für Lasergravur |
 | `ci/tools/` | Skripte, die Logos und Handbuch erzeugen |
 
@@ -20,6 +20,14 @@ Siebträger-Zubehör für Home-Baristas. *Dein Espresso. Endlich so gut wie im C
 4. **Seite „Über uns“** mit dem Handle `ueber-uns` anlegen und als Vorlage `page.ueber-uns` wählen.
 5. Im Theme-Editor: Kollektionen für „Beliebt im Werk“ und die vier Kategorie-Kacheln auswählen, Produktfotos hinterlegen. Ohne eigenes Foto zeigt die Kategorie-Kachel automatisch Shopifys neutrales Platzhalter-Symbol.
 6. **Beispieltexte prüfen:** Versandgrenze (49 €), „Heute bestellt, morgen unterwegs“, 30 Tage Rückgabe usw. sind Platzhalter – an die echten Shop-Bedingungen anpassen.
+
+## Version 6.0 (schlicht & einzigartig: große Typografie, ein Signatur-Moment)
+- **Typografie statt Foto als Hauptdarsteller:** Die Hero-Überschrift ist jetzt sehr groß (Space Grotesk Bold) – „einzigartig“ durch Mut zur Größe, nicht durch Spielerei. Kein Bild nötig.
+- **Ein Signatur-Moment beim Laden:** Das Ring-Motiv zeichnet sich einmal selbst, Dachzeile, Überschrift und Text heben sich leicht an. Läuft nur einmal pro Seitenaufruf, kein Loop.
+- **Scrollen mit derselben Bewegungssprache:** Pro Abschnitt (Produkte, Kategorien, Newsletter) zieht sich einmal eine Kupferlinie auf, Dachzeile und Überschrift heben sich leicht an.
+- **Vollständig robust:** Bei „Bewegung reduzieren“ (Betriebssystem-Einstellung) und ganz ohne JavaScript erscheint alles sofort, ohne Animation – beides getestet.
+- Farben, Logo, Schrift und die Theme-5.0-Regeln (runde Kategorie-Bilder mit Kupferring, Pillen-Buttons) bleiben unverändert.
+- Hinweis: Ein automatischer Screenshot/PDF-Export, der die Seite nicht scrollt, zeigt untere Abschnitte eventuell erst nach dem Scrollen (so entsteht z. B. `ci/vorschau-shop-startseite.png`) – echte Besucher sehen beim normalen Scrollen alles wie vorgesehen.
 
 ## Version 5.0 (näher am vollen CI: Kreise, Kupferlinien, Pillen-Buttons)
 - **Kategorie-Bilder jetzt rund** mit 1 px Kupferring, genau wie im CI-Handbuch beschrieben („Bildausschnitte rund, Ringe als Hintergrundmotiv“). Ohne eigenes Bild erscheint weiterhin nur Shopifys neutrales Platzhalter-Symbol, jetzt im Kreis statt im Quadrat.

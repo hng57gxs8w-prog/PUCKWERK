@@ -1,9 +1,10 @@
 <section class="section-pad">
   <div class="container">
+    <div class="section-divider" data-reveal-line></div>
     <div class="section-head">
       <div>
-        {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
-        {%- if section.settings.heading != blank -%}<h2 class="h2">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.kicker != blank -%}<p class="kicker" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2" data-reveal data-reveal-delay="90">{{ section.settings.heading }}</h2>{%- endif -%}
       </div>
       {%- if section.settings.link_label != blank -%}
         <a href="{{ routes.collections_url }}" class="link-arrow">{{ section.settings.link_label }} {% render 'icon', name: 'arrow' %}</a>

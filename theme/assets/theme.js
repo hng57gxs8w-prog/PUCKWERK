@@ -66,6 +66,54 @@
     }, 4500);
   }
 
+  /* ---------- Hero: Ring-Motiv zeichnet sich einmal, Text hebt sich an ---------- */
+  function initHeroIntro() {
+    var hero = document.querySelector('[data-hero-intro]');
+    if (!hero || hero.dataset.ready || reduceMotion) return;
+    hero.dataset.ready = '1';
+    hero.querySelectorAll('.hero__rings circle').forEach(function (c, i) {
+      var len = 2 * Math.PI * c.r.baseVal.value;
+      c.style.setProperty('--len', len);
+      c.style.setProperty('--delay', (i * .12) + 's');
+    });
+    ['.hero__kicker', '.hero__heading', '.hero__text'].forEach(function (sel, i) {
+      var el = hero.querySelector(sel);
+      if (el) el.style.setProperty('--delay', (.55 + i * .13) + 's');
+    });
+    var row = hero.querySelector('.hero__content .btn-row');
+    if (row) row.style.setProperty('--delay', '.94s');
+    hero.classList.add('is-armed');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { hero.classList.add('is-playing'); });
+    });
+  }
+
+  /* ---------- Abschnitte: Kupferlinie und Überschrift einmalig beim Scrollen einblenden ---------- */
+  function initReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var lines = document.querySelectorAll('[data-reveal-line]:not([data-ready])');
+    var items = document.querySelectorAll('[data-reveal]:not([data-ready])');
+    if (!lines.length && !items.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: .2, rootMargin: '0px 0px -10% 0px' });
+    lines.forEach(function (el) {
+      el.dataset.ready = '1';
+      el.classList.add('reveal-line-ready');
+      io.observe(el);
+    });
+    items.forEach(function (el) {
+      el.dataset.ready = '1';
+      if (el.hasAttribute('data-reveal-delay')) el.style.setProperty('--delay', el.getAttribute('data-reveal-delay') + 'ms');
+      el.classList.add('reveal-ready');
+      io.observe(el);
+    });
+  }
+
   /* ---------- Mengen-Buttons ---------- */
   function initQty() {
     document.addEventListener('click', function (e) {
@@ -303,9 +351,11 @@
   function init() {
     initMenu(); initSearch(); initAnnouncement(); initQty(); initSort();
     initProduct(); initRecommendations(); initRecover(); initAddresses(); initCartAutoUpdate();
+    initHeroIntro(); initReveal();
     // Theme-Editor: Live-Vorschau beim Bearbeiten einer Sektion neu verdrahten
     document.addEventListener('shopify:section:load', function () {
       initAnnouncement(); initProduct(); initRecommendations();
+      initHeroIntro(); initReveal();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
