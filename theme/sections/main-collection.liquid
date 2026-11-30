@@ -12,48 +12,77 @@
   </div>
 
   <div class="container section-pad-sm">
-    <div class="toolbar">
-      {%- if collection.all_tags.size > 0 and section.settings.show_tags -%}
-        <ul class="tag-filter">
-          <li><a href="{{ collection.url }}" class="pill{% if current_tags == blank %} is-active{% endif %}">Alle</a></li>
-          {%- for tag in collection.all_tags limit: 12 -%}
-            <li>
-              {%- if current_tags contains tag -%}
-                <a href="{{ collection.url }}" class="pill is-active">{{ tag }}</a>
-              {%- else -%}
-                <a href="{{ collection.url }}/{{ tag | handle }}" class="pill">{{ tag }}</a>
+    <div class="shop-layout">
+      {%- if section.blocks.size > 0 -%}
+        <div class="filter-backdrop" data-filter-backdrop="{{ section.id }}"></div>
+        <aside class="filters" data-filters="{{ section.id }}" aria-label="Filter">
+          <div class="filter-head">
+            <b class="eyebrow" style="margin:0">Filtern</b>
+            <button type="button" class="icon-btn filter-close" data-filter-close aria-label="Filter schließen">{% render 'icon', name: 'close' %}</button>
+          </div>
+          {%- for block in section.blocks -%}
+            {%- assign prefix = block.settings.prefix -%}
+            {%- assign plen = prefix.size -%}
+            {%- assign has_any = false -%}
+            {%- for tag in collection.all_tags -%}
+              {%- if tag.size > plen -%}
+                {%- assign start = tag | slice: 0, plen -%}
+                {%- if start == prefix -%}{%- assign has_any = true -%}{%- endif -%}
               {%- endif -%}
-            </li>
+            {%- endfor -%}
+            {%- if has_any -%}
+              <div class="filter-group" {{ block.shopify_attributes }}>
+                <b>{{ block.settings.label }}</b>
+                {%- for tag in collection.all_tags -%}
+                  {%- if tag.size > plen -%}
+                    {%- assign start = tag | slice: 0, plen -%}
+                    {%- if start == prefix -%}
+                      {%- assign raw = tag | remove_first: prefix | replace: '-', ' ' | capitalize -%}
+                      {%- render 'filter-checkbox', tag: tag, label: raw, collection_url: collection.url, current_tags: current_tags -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
           {%- endfor -%}
-        </ul>
+          {%- if current_tags.size > 0 -%}<a href="{{ collection.url }}" class="link filter-reset">Filter zurücksetzen</a>{%- endif -%}
+        </aside>
       {%- endif -%}
-      <div class="sort">
-        <label for="SortBy">Sortieren</label>
-        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-        <select id="SortBy" data-sort>
-          {%- for option in collection.sort_options -%}
-            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
-          {%- endfor -%}
-        </select>
+
+      <div>
+        <div class="toolbar">
+          {%- if section.blocks.size > 0 -%}
+            <button type="button" class="btn btn--ghost btn--sm filter-toggle" data-filter-toggle="{{ section.id }}">Filtern</button>
+          {%- endif -%}
+          <div class="sort">
+            <label for="SortBy">Sortieren</label>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <select id="SortBy" data-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+
+        {%- if collection.products.size > 0 -%}
+          <div class="grid grid--{{ section.settings.columns }}">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product %}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="empty">
+            <p class="h3">Hier ist noch nichts im Sieb.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--accent">Alle Produkte</a>
+          </div>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Seiten">{{ paginate | default_pagination: next: '›', previous: '‹' }}</nav>
+        {%- endif -%}
       </div>
     </div>
-
-    {%- if collection.products.size > 0 -%}
-      <div class="grid grid--{{ section.settings.columns }}">
-        {%- for product in collection.products -%}
-          {% render 'product-card', product: product %}
-        {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="empty">
-        <p class="h3">Hier ist noch nichts im Sieb.</p>
-        <a href="{{ routes.all_products_collection_url }}" class="btn btn--accent">Alle Produkte</a>
-      </div>
-    {%- endif -%}
-
-    {%- if paginate.pages > 1 -%}
-      <nav class="pagination" aria-label="Seiten">{{ paginate | default_pagination: next: '›', previous: '‹' }}</nav>
-    {%- endif -%}
   </div>
 </section>
 {%- endpaginate -%}
@@ -68,7 +97,26 @@
       { "value": "3", "label": "3" }, { "value": "4", "label": "4" }
     ], "default": "4" },
     { "type": "checkbox", "id": "show_image", "label": "Kollektionsbild im Kopfbereich", "default": true },
-    { "type": "checkbox", "id": "show_tags", "label": "Tag-Filter anzeigen", "default": true }
+    { "type": "paragraph", "content": "Filter-Gruppen: Produkte über Tags einordnen, z. B. „durchmesser-58-mm\" oder „kategorie-tamper\". Eine Gruppe erscheint nur, wenn passende Tags in der Kollektion vorkommen." }
+  ],
+  "blocks": [
+    {
+      "type": "filter_group",
+      "name": "Filter-Gruppe",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Bezeichnung", "default": "Durchmesser" },
+        { "type": "text", "id": "prefix", "label": "Tag-Präfix", "default": "durchmesser-", "info": "Produkte mit Tags wie „durchmesser-58-mm\" werden unter diesem Präfix gruppiert." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kollektion",
+      "blocks": [
+        { "type": "filter_group", "settings": { "label": "Durchmesser", "prefix": "durchmesser-" } },
+        { "type": "filter_group", "settings": { "label": "Kategorie", "prefix": "kategorie-" } }
+      ]
+    }
   ]
 }
 {% endschema %}

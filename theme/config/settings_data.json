@@ -2,15 +2,13 @@
   "current": "PUCKWERK",
   "presets": {
     "PUCKWERK": {
-      "color_offwhite": "#FBF8F4",
-      "color_crema": "#F3E9DC",
-      "color_espresso": "#2B1D16",
-      "color_grau": "#8A817C",
-      "color_kupfer": "#B87333",
-      "color_espresso_deep": "#17100C",
-      "color_logo": "#FFFFFF",
+      "color_cream": "#F4EFE7",
+      "color_surface": "#FFFFFF",
+      "color_graphite": "#202322",
+      "color_muted": "#6A6E6D",
+      "color_blue": "#2447D5",
       "page_width": 1200,
-      "card_radius": 16
+      "card_radius": 3
     }
   }
 }

@@ -1,10 +1,9 @@
 <section class="section-pad newsletter">
   <div class="container">
-  <div class="section-divider" data-reveal-line></div>
   <div class="newsletter__box">
     <div class="newsletter__copy">
-      {%- if section.settings.kicker != blank -%}<p class="kicker" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
-      <h2 class="h2" data-reveal data-reveal-delay="90">{{ section.settings.heading }}</h2>
+      {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
     </div>
     {%- form 'customer', id: 'NewsletterSection', class: 'newsletter-form' -%}

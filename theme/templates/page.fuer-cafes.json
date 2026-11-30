@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "cafes": {
+      "type": "cafes-b2b",
+      "blocks": {
+        "t1": { "type": "topic", "settings": { "title": "Zubehör für den laufenden Betrieb", "text": "Tamper, Siebe, Verteiler und Ersatzteile – abgestimmt auf eure Maschinen." } },
+        "t2": { "type": "topic", "settings": { "title": "Kaffee", "text": "Röstungen für Espresso und Filter, auch probeweise in kleineren Mengen." } },
+        "t3": { "type": "topic", "settings": { "title": "Kurzfristige Engpässe", "text": "Wenn am Tresen unerwartet etwas ausgeht, sprecht uns direkt an." } },
+        "s1": { "type": "step", "settings": { "title": "Bedarf schildern", "text": "Kurz beschreiben, was gebraucht wird – über das Formular, keine Vorlaufzeit nötig." } },
+        "s2": { "type": "step", "settings": { "title": "Produkte & Konditionen abstimmen", "text": "Wir melden uns und sprechen gemeinsam durch, was verfügbar ist und zu welchen Konditionen." } },
+        "s3": { "type": "step", "settings": { "title": "Nachschub planen", "text": "Danach legen wir fest, wie und wie oft der nächste Nachschub laufen soll." } }
+      },
+      "block_order": ["t1", "t2", "t3", "s1", "s2", "s3"],
+      "settings": {}
+    }
+  },
+  "order": ["cafes"]
+}

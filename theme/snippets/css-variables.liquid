@@ -1,6 +1,7 @@
 {%- comment -%}
-  PUCKWERK – Design-Tokens. Schlichtes, helles Theme: Kopf- und Fußzeile dunkel mit
-  weißem Logo, der restliche Inhalt hell, damit die Produkte im Vordergrund stehen.
+  PUCKWERK – Design-Tokens „Die Kaffeewerkbank". Helle, eckige Oberfläche:
+  Kopfzeile und Inhalt hell (Creme), Fußzeile und einzelne Abschnitte dunkel
+  (Graphit), Kobaltblau als einziger Aktionsakzent.
   Schriften lokal im Theme: Space Grotesk (c) The Space Grotesk Project Authors,
   Inter (c) The Inter Project Authors – SIL Open Font License 1.1 (https://openfontlicense.org).
 {%- endcomment -%}
@@ -39,34 +40,33 @@
   }
 
   :root {
-    /* CI-Palette */
-    --bg: {{ settings.color_offwhite }};
-    --bg-rgb: {{ settings.color_offwhite | color_extract: 'red' }}, {{ settings.color_offwhite | color_extract: 'green' }}, {{ settings.color_offwhite | color_extract: 'blue' }};
-    --surface: {{ settings.color_crema }};
-    --text: {{ settings.color_espresso }};
-    --text-rgb: {{ settings.color_espresso | color_extract: 'red' }}, {{ settings.color_espresso | color_extract: 'green' }}, {{ settings.color_espresso | color_extract: 'blue' }};
-    --muted: {{ settings.color_grau }};
-    --accent: {{ settings.color_kupfer }};
-    --accent-rgb: {{ settings.color_kupfer | color_extract: 'red' }}, {{ settings.color_kupfer | color_extract: 'green' }}, {{ settings.color_kupfer | color_extract: 'blue' }};
-    --accent-dark: {{ settings.color_kupfer | color_darken: 10 }};
-    --accent-text: {{ settings.color_offwhite }};
-    --dark: {{ settings.color_espresso_deep }};
-    --dark-rgb: {{ settings.color_espresso_deep | color_extract: 'red' }}, {{ settings.color_espresso_deep | color_extract: 'green' }}, {{ settings.color_espresso_deep | color_extract: 'blue' }};
-    --on-dark: {{ settings.color_offwhite }};
-    --on-dark-rgb: {{ settings.color_offwhite | color_extract: 'red' }}, {{ settings.color_offwhite | color_extract: 'green' }}, {{ settings.color_offwhite | color_extract: 'blue' }};
+    /* Kaffeewerkbank-Palette */
+    --bg: {{ settings.color_cream }};
+    --bg-rgb: {{ settings.color_cream | color_extract: 'red' }}, {{ settings.color_cream | color_extract: 'green' }}, {{ settings.color_cream | color_extract: 'blue' }};
+    --surface: {{ settings.color_surface }};
+    --text: {{ settings.color_graphite }};
+    --text-rgb: {{ settings.color_graphite | color_extract: 'red' }}, {{ settings.color_graphite | color_extract: 'green' }}, {{ settings.color_graphite | color_extract: 'blue' }};
+    --muted: {{ settings.color_muted }};
+    --accent: {{ settings.color_blue }};
+    --accent-rgb: {{ settings.color_blue | color_extract: 'red' }}, {{ settings.color_blue | color_extract: 'green' }}, {{ settings.color_blue | color_extract: 'blue' }};
+    --accent-dark: {{ settings.color_blue | color_darken: 12 }};
+    --accent-text: #FFFFFF;
+    --dark: {{ settings.color_graphite }};
+    --dark-rgb: {{ settings.color_graphite | color_extract: 'red' }}, {{ settings.color_graphite | color_extract: 'green' }}, {{ settings.color_graphite | color_extract: 'blue' }};
+    --on-dark: {{ settings.color_cream }};
+    --on-dark-rgb: {{ settings.color_cream | color_extract: 'red' }}, {{ settings.color_cream | color_extract: 'green' }}, {{ settings.color_cream | color_extract: 'blue' }};
     --on-dark-2: rgba(var(--on-dark-rgb), .72);
-    --logo: {{ settings.color_logo | default: '#FFFFFF' }};
 
     /* Linien & Flächen */
-    --line: rgba(var(--text-rgb), .12);
-    --line-strong: rgba(var(--text-rgb), .25);
+    --line: rgba(var(--text-rgb), .14);
+    --line-strong: rgba(var(--text-rgb), .3);
     --line-dark: rgba(var(--on-dark-rgb), .18);
 
     /* Typografie */
     --f-heading: 'Space Grotesk', system-ui, sans-serif;
     --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --fs-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
-    --fs-hero: clamp(2.5rem, 1.6rem + 6.5vw, 5.5rem);
+    --fs-hero: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
     --fs-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
     --fs-h3: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
     --fs-body: 1rem;

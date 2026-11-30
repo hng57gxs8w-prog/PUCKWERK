@@ -66,51 +66,28 @@
     }, 4500);
   }
 
-  /* ---------- Hero: Ring-Motiv zeichnet sich einmal, Text hebt sich an ---------- */
-  function initHeroIntro() {
-    var hero = document.querySelector('[data-hero-intro]');
-    if (!hero || hero.dataset.ready || reduceMotion) return;
-    hero.dataset.ready = '1';
-    hero.querySelectorAll('.hero__rings circle').forEach(function (c, i) {
-      var len = 2 * Math.PI * c.r.baseVal.value;
-      c.style.setProperty('--len', len);
-      c.style.setProperty('--delay', (i * .12) + 's');
-    });
-    ['.hero__kicker', '.hero__heading', '.hero__text'].forEach(function (sel, i) {
-      var el = hero.querySelector(sel);
-      if (el) el.style.setProperty('--delay', (.55 + i * .13) + 's');
-    });
-    var row = hero.querySelector('.hero__content .btn-row');
-    if (row) row.style.setProperty('--delay', '.94s');
-    hero.classList.add('is-armed');
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { hero.classList.add('is-playing'); });
-    });
-  }
-
-  /* ---------- Abschnitte: Kupferlinie und Überschrift einmalig beim Scrollen einblenden ---------- */
-  function initReveal() {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-    var lines = document.querySelectorAll('[data-reveal-line]:not([data-ready])');
-    var items = document.querySelectorAll('[data-reveal]:not([data-ready])');
-    if (!lines.length && !items.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: .2, rootMargin: '0px 0px -10% 0px' });
-    lines.forEach(function (el) {
-      el.dataset.ready = '1';
-      el.classList.add('reveal-line-ready');
-      io.observe(el);
-    });
-    items.forEach(function (el) {
-      el.dataset.ready = '1';
-      if (el.hasAttribute('data-reveal-delay')) el.style.setProperty('--delay', el.getAttribute('data-reveal-delay') + 'ms');
-      el.classList.add('reveal-ready');
-      io.observe(el);
+  /* ---------- Filter (Kollektion): Bottom-Sheet am Handy ----------
+     Die Filter selbst sind normale Links/Checkboxen (funktionieren ohne JS,
+     siehe main-collection.liquid). JS fügt hier nur das Auf-/Zuklappen am
+     Handy hinzu und respektiert „Bewegung reduzieren" automatisch über CSS. */
+  function initFilterDrawer() {
+    document.querySelectorAll('[data-filters]').forEach(function (panel) {
+      if (panel.dataset.ready) return;
+      panel.dataset.ready = '1';
+      var id = panel.getAttribute('data-filters');
+      var toggles = document.querySelectorAll('[data-filter-toggle="' + id + '"]');
+      var backdrop = document.querySelector('[data-filter-backdrop="' + id + '"]');
+      if (!toggles.length) return;
+      function set(open) {
+        panel.classList.toggle('is-open', open);
+        if (backdrop) backdrop.classList.toggle('is-open', open);
+        toggles.forEach(function (t) { t.setAttribute('aria-expanded', String(open)); });
+        if (open) { var f = panel.querySelector('input, button'); if (f) f.focus(); }
+      }
+      toggles.forEach(function (btn) { btn.addEventListener('click', function () { set(true); }); });
+      panel.querySelectorAll('[data-filter-close]').forEach(function (btn) { btn.addEventListener('click', function () { set(false); }); });
+      if (backdrop) backdrop.addEventListener('click', function () { set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     });
   }
 
@@ -351,11 +328,11 @@
   function init() {
     initMenu(); initSearch(); initAnnouncement(); initQty(); initSort();
     initProduct(); initRecommendations(); initRecover(); initAddresses(); initCartAutoUpdate();
-    initHeroIntro(); initReveal();
+    initFilterDrawer();
     // Theme-Editor: Live-Vorschau beim Bearbeiten einer Sektion neu verdrahten
     document.addEventListener('shopify:section:load', function () {
       initAnnouncement(); initProduct(); initRecommendations();
-      initHeroIntro(); initReveal();
+      initFilterDrawer();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

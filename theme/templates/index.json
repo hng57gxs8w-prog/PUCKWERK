@@ -4,33 +4,29 @@
       "type": "hero",
       "settings": {}
     },
-    "featured": {
-      "type": "featured-collection",
-      "settings": { "limit": 8, "columns": "4" }
-    },
     "cats": {
       "type": "collection-tiles",
       "blocks": {
         "t1": { "type": "tile", "settings": { "label": "Tamper" } },
         "t2": { "type": "tile", "settings": { "label": "Verteiler" } },
-        "t3": { "type": "tile", "settings": { "label": "Tassen" } },
-        "t4": { "type": "tile", "settings": { "label": "Stationen" } }
+        "t3": { "type": "tile", "settings": { "label": "Siebe" } },
+        "t4": { "type": "tile", "settings": { "label": "Kaffee" } },
+        "t5": { "type": "tile", "settings": { "label": "Tassen" } }
       },
-      "block_order": ["t1", "t2", "t3", "t4"],
-      "settings": {}
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
+      "settings": { "kicker": "Das Sortiment", "heading": "Finde dein Werkzeug", "link_label": "Alles ansehen" }
     },
-    "usp": {
-      "type": "usp-bar",
+    "b2b": { "type": "b2b-teaser", "settings": {} },
+    "story": {
+      "type": "rich-text",
       "blocks": {
-        "u1": { "type": "usp", "settings": { "icon": "truck", "title": "Heute bestellt", "text": "Morgen unterwegs" } },
-        "u2": { "type": "usp", "settings": { "icon": "return", "title": "30 Tage Rückgabe", "text": "Ehrlich ohne Haken" } },
-        "u3": { "type": "usp", "settings": { "icon": "hand", "title": "Präzise gefertigt", "text": "Auf den Zehntelmillimeter" } },
-        "u4": { "type": "usp", "settings": { "icon": "chat", "title": "Echte Beratung", "text": "Von Baristas, nicht vom Bot" } }
+        "k1": { "type": "kicker", "settings": { "text": "Werkbank-Prinzip" } },
+        "h1": { "type": "heading", "settings": { "heading": "Entstanden aus einer einfachen Beobachtung" } },
+        "x1": { "type": "text", "settings": { "text": "<p>Die beste Siebträgermaschine bringt wenig, wenn Zubehör und Kaffee nicht zusammenpassen. Seit 2019 wählen wir deshalb nur aus, was sich in der täglichen Arbeit an der Werkbank bewährt – und helfen seit Kurzem auch Cafés in Regensburg dabei, zuverlässig nachzubestellen.</p>" } }
       },
-      "block_order": ["u1", "u2", "u3", "u4"],
-      "settings": {}
-    },
-    "newsletter": { "type": "newsletter", "settings": {} }
+      "block_order": ["k1", "h1", "x1"],
+      "settings": { "style": "plain" }
+    }
   },
-  "order": ["hero", "featured", "cats", "usp", "newsletter"]
+  "order": ["hero", "cats", "b2b", "story"]
 }

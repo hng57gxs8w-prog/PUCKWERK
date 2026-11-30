@@ -3,9 +3,7 @@
     <a href="{{ routes.root_url }}" class="site-header__logo" style="--logo-w: {{ section.settings.logo_width }}px;">
       {%- if section.settings.logo != blank -%}
         {%- assign logo_w2 = section.settings.logo_width | times: 2 -%}
-        {%- assign logo_class = 'site-header__logo-img' -%}
-        {%- if section.settings.logo_tint -%}{%- assign logo_class = 'site-header__logo-img is-tinted' -%}{%- endif -%}
-        {{ section.settings.logo | image_url: width: logo_w2 | image_tag: alt: shop.name, class: logo_class, loading: 'eager' }}
+        {{ section.settings.logo | image_url: width: logo_w2 | image_tag: alt: shop.name, class: 'site-header__logo-img', loading: 'eager' }}
       {%- else -%}
         {% render 'logo', variant: 'horizontal', class: 'site-header__logo-svg' %}
         <span class="visually-hidden">{{ shop.name }}</span>
@@ -84,9 +82,8 @@
   "name": "Navigation",
   "class": "section-header",
   "settings": [
-    { "type": "paragraph", "content": "Die Kopfzeile ist dunkel – das PUCKWERK-Logo steht dort weiß." },
-    { "type": "image_picker", "id": "logo", "label": "Eigenes Logo-Bild (optional)", "info": "Leer = PUCKWERK-Logo als Vektor in der Logo-Farbe (Standard: Weiß). Empfohlen: leer lassen." },
-    { "type": "checkbox", "id": "logo_tint", "label": "Eigenes Logo-Bild weiß einfärben", "default": true, "info": "Macht auch eine dunkle Logo-Datei auf der dunklen Kopfzeile weiß." },
+    { "type": "paragraph", "content": "Die Kopfzeile ist hell – das PUCKWERK-Logo steht dort in Graphit." },
+    { "type": "image_picker", "id": "logo", "label": "Eigenes Logo-Bild (optional)", "info": "Leer = PUCKWERK-Logo als Vektor in Textfarbe. Empfohlen: leer lassen." },
     { "type": "range", "id": "logo_width", "label": "Logo-Breite", "min": 110, "max": 220, "step": 10, "unit": "px", "default": 140 },
     { "type": "link_list", "id": "menu", "label": "Menü", "default": "main-menu" }
   ]

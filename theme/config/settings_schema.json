@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "PUCKWERK",
-    "theme_version": "6.0.0",
+    "theme_version": "7.0.0",
     "theme_author": "PUCKWERK",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/"
@@ -10,21 +10,19 @@
   {
     "name": "Farben",
     "settings": [
-      { "type": "paragraph", "content": "PUCKWERK-CI-Palette. Schlichtes, helles Design: Der Inhalt ist hell, damit die Produkte wirken. Kopf- und Fußzeile bleiben dunkel mit weißem Logo." },
-      { "type": "color", "id": "color_offwhite", "label": "Hintergrund (Off-White)", "default": "#FBF8F4" },
-      { "type": "color", "id": "color_crema", "label": "Flächen (Crema-Beige)", "default": "#F3E9DC" },
-      { "type": "color", "id": "color_espresso", "label": "Text (Espresso-Braun)", "default": "#2B1D16" },
-      { "type": "color", "id": "color_grau", "label": "Nebentext (Warmes Grau)", "default": "#8A817C" },
-      { "type": "color", "id": "color_kupfer", "label": "Akzent (Kupfer) – Buttons, Links, Sale", "default": "#B87333" },
-      { "type": "color", "id": "color_espresso_deep", "label": "Kopf- & Fußzeile (Espresso tief)", "default": "#17100C" },
-      { "type": "color", "id": "color_logo", "label": "Logo-Farbe in Kopf- & Fußzeile", "default": "#FFFFFF", "info": "Standard: reines Weiß." }
+      { "type": "paragraph", "content": "Kaffeewerkbank-Palette: warmes Creme für die Flächen, Graphit für Text und dunkle Abschnitte, Kobaltblau für Aktionen. Kopfzeile ist hell, Fußzeile dunkel." },
+      { "type": "color", "id": "color_cream", "label": "Hintergrund (Creme)", "default": "#F4EFE7" },
+      { "type": "color", "id": "color_surface", "label": "Flächen (Karten, Felder)", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_graphite", "label": "Text & dunkle Abschnitte (Graphit)", "default": "#202322" },
+      { "type": "color", "id": "color_muted", "label": "Nebentext", "default": "#6A6E6D" },
+      { "type": "color", "id": "color_blue", "label": "Akzent (Kobaltblau) – Buttons, Links, Sale", "default": "#2447D5" }
     ]
   },
   {
     "name": "Layout",
     "settings": [
       { "type": "range", "id": "page_width", "label": "Inhaltsbreite", "min": 1000, "max": 1400, "step": 40, "unit": "px", "default": 1200 },
-      { "type": "range", "id": "card_radius", "label": "Eckenradius", "min": 0, "max": 20, "step": 2, "unit": "px", "default": 16, "info": "Gilt für Karten, Bilder und Eingabefelder. Buttons und Kategorie-Bilder sind immer rund (CI-Vorgabe)." }
+      { "type": "range", "id": "card_radius", "label": "Eckenradius", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 3, "info": "Gilt für Karten, Buttons, Bilder und Eingabefelder – bewusst eckig statt rund." }
     ]
   },
   {

@@ -68,7 +68,7 @@ def build(color, suffix):
             f.write(content)
 
 os.makedirs(OUT, exist_ok=True)
-for color, suffix in [("#2B1D16", "espresso"), ("#B87333", "kupfer"),
-                      ("#FBF8F4", "offwhite"), ("#000000", "gravur-schwarz")]:
+for color, suffix in [("#202322", "graphit"), ("#2447D5", "kobaltblau"),
+                      ("#F4EFE7", "creme"), ("#000000", "gravur-schwarz")]:
     build(color, suffix)
 print("ok")

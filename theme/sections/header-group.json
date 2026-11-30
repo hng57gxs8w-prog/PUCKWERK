@@ -14,13 +14,14 @@
         "msg2": {
           "type": "message",
           "settings": {
-            "text": "Heute bestellt, morgen unterwegs"
+            "text": "30 Tage Rückgabe – ehrlich ohne Haken"
           }
         },
         "msg3": {
           "type": "message",
           "settings": {
-            "text": "30 Tage Rückgabe – ehrlich ohne Haken"
+            "text": "Café in Regensburg? Jetzt Nachschub anfragen",
+            "link": "/pages/fuer-cafes"
           }
         }
       },
@@ -30,8 +31,8 @@
         "msg3"
       ],
       "settings": {
-        "bg": "#17100C",
-        "fg": "#F3E9DC"
+        "bg": "#202322",
+        "fg": "#F4EFE7"
       }
     },
     "header": {

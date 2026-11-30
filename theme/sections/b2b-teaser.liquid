@@ -1,0 +1,27 @@
+<section class="section-pad section--line">
+  <div class="container">
+    <div class="b2b-teaser">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 style="margin-bottom:0">{{ section.settings.heading }}</h2>
+        <div class="rte lead" style="margin-top:14px">{{ section.settings.text }}</div>
+      </div>
+      <a href="{{ section.settings.button_link | default: pages['fuer-cafes'].url | default: routes.root_url }}" class="btn btn--accent">{{ section.settings.button_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Für-Cafés-Teaser",
+  "class": "section-b2b-teaser",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Für Cafés" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Wenn am Tresen der Nachschub knapp wird" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Ein kurzes Gespräch reicht: Schildert uns euren Bedarf an Kaffee oder Zubehör, wir stimmen verfügbare Produkte und Konditionen ab. PUCKWERK unterstützt aktuell Cafés in Regensburg und Umgebung beim laufenden Nachschub.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Für Cafés in Regensburg" },
+    { "type": "url", "id": "button_link", "label": "Button-Link", "info": "Leer = Seite „Für Cafés\" (Handle fuer-cafes)" }
+  ],
+  "presets": [ { "name": "Für-Cafés-Teaser" } ]
+}
+{% endschema %}

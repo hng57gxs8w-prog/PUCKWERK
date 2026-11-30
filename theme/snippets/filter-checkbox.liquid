@@ -1,0 +1,28 @@
+{%- comment -%}
+  Eine Filter-Checkbox für einen Kollektions-Tag. Baut die Umschalt-URL über
+  Shopifys mehrfache Tag-Pfade (/collection/tag-a+tag-b) – funktioniert ohne
+  JavaScript, mehrere Haken lassen sich gleichzeitig setzen.
+  Parameter: tag, label, collection_url, current_tags
+{%- endcomment -%}
+{%- assign tag_h = tag | handle -%}
+{%- assign checked = false -%}
+{%- for ct in current_tags -%}
+  {%- if ct == tag_h -%}{%- assign checked = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign idx = 0 -%}
+{%- capture kept -%}
+  {%- for ct in current_tags -%}
+    {%- unless ct == tag_h -%}{%- unless idx == 0 -%}+{%- endunless -%}{{ ct }}{%- assign idx = idx | plus: 1 -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- unless checked -%}{%- unless idx == 0 -%}+{%- endunless -%}{{ tag_h }}{%- endunless -%}
+{%- endcapture -%}
+{%- assign kept = kept | strip -%}
+{%- if kept == blank -%}
+  {%- assign filter_url = collection_url -%}
+{%- else -%}
+  {%- assign filter_url = collection_url | append: '/' | append: kept -%}
+{%- endif -%}
+<a href="{{ filter_url }}" class="filter-opt{% if checked %} is-checked{% endif %}" aria-pressed="{{ checked }}">
+  <span class="filter-opt__box">{%- if checked -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 7L9 18l-5-5"/></svg>{%- endif -%}</span>
+  <span>{{ label }}</span>
+</a>

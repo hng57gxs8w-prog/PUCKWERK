@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "f1": { "type": "filter_group", "settings": { "label": "Zubereitungsart", "prefix": "zubereitung-" } },
+        "f2": { "type": "filter_group", "settings": { "label": "Röstgrad", "prefix": "roestgrad-" } }
+      },
+      "block_order": ["f1", "f2"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

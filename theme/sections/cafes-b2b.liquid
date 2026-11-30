@@ -1,0 +1,106 @@
+<section class="cafe-hero section-pad-sm">
+  <div class="container">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <div class="rte lead">{{ section.settings.intro }}</div>
+    <div class="topic-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'topic' -%}
+          <div class="topic" {{ block.shopify_attributes }}>
+            <b>{{ block.settings.title }}</b>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad section--line">
+  <div class="container">
+    <p class="eyebrow">Ablauf</p>
+    <h2 style="margin-bottom:24px">{{ section.settings.steps_heading }}</h2>
+    <div class="steps">
+      {%- assign step_num = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign step_num = step_num | plus: 1 -%}
+          <div class="step" {{ block.shopify_attributes }}>
+            <span class="step__num">{{ step_num }}</span>
+            <b>{{ block.settings.title }}</b>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Jetzt anfragen</p><h2 style="margin:0">{{ section.settings.form_heading }}</h2></div></div>
+    {%- form 'contact', id: 'CafeForm', class: 'cafe-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-success">Danke! {{ section.settings.form_success }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<div class="form-error">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field-row">
+          <div class="field"><label for="CafeName">Café</label><input id="CafeName" type="text" name="contact[name]" value="{{ form.name }}" required autocomplete="organization"></div>
+          <div class="field"><label for="CafeOrt">Ort</label><input id="CafeOrt" type="text" name="contact[Ort]" placeholder="z. B. Regensburg" required autocomplete="address-level2"></div>
+        </div>
+        <div class="field"><label for="CafeEmail">E-Mail</label><input id="CafeEmail" type="email" name="contact[email]" value="{{ form.email }}" required autocomplete="email"></div>
+        <div class="field"><label for="CafeBedarf">Aktueller Bedarf</label><textarea id="CafeBedarf" name="contact[body]" rows="4" required placeholder="z. B. 2 Tamper 58 mm, Kaffee für ca. 2 Wochen …">{{ form.body }}</textarea></div>
+        <button class="btn btn--accent btn--block" type="submit">{{ section.settings.form_button }}</button>
+        <p class="form-note muted small" style="margin-top:10px">{{ section.settings.form_note }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Für Cafés",
+  "class": "section-cafes-b2b",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Für Cafés · Pilot Regensburg" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Nachschub, der ankommt, bevor er fehlt." },
+    { "type": "richtext", "id": "intro", "label": "Einleitung", "default": "<p>PUCKWERK beliefert aktuell Cafés in Regensburg und Umgebung mit Zubehör und Kaffee. Worüber ihr mit uns sprechen könnt:</p>" },
+    { "type": "text", "id": "steps_heading", "label": "Überschrift Ablauf", "default": "In drei Schritten zum Nachschub" },
+    { "type": "text", "id": "form_heading", "label": "Überschrift Formular", "default": "Bedarf anfragen" },
+    { "type": "text", "id": "form_button", "label": "Button-Text", "default": "Bedarf anfragen" },
+    { "type": "text", "id": "form_note", "label": "Hinweistext unter dem Formular", "default": "Wir melden uns zeitnah zurück, um Produkte und Konditionen zu besprechen." },
+    { "type": "text", "id": "form_success", "label": "Text nach dem Absenden", "default": "Wir melden uns zeitnah zurück." }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Thema",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Zubehör für den laufenden Betrieb" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Tamper, Siebe, Verteiler und Ersatzteile – abgestimmt auf eure Maschinen." }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Schritt",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Bedarf schildern" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Kurz beschreiben, was gebraucht wird – über das Formular, keine Vorlaufzeit nötig." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Für Cafés",
+      "blocks": [
+        { "type": "topic", "settings": { "title": "Zubehör für den laufenden Betrieb", "text": "Tamper, Siebe, Verteiler und Ersatzteile – abgestimmt auf eure Maschinen." } },
+        { "type": "topic", "settings": { "title": "Kaffee", "text": "Röstungen für Espresso und Filter, auch probeweise in kleineren Mengen." } },
+        { "type": "topic", "settings": { "title": "Kurzfristige Engpässe", "text": "Wenn am Tresen unerwartet etwas ausgeht, sprecht uns direkt an." } },
+        { "type": "step", "settings": { "title": "Bedarf schildern", "text": "Kurz beschreiben, was gebraucht wird – über das Formular, keine Vorlaufzeit nötig." } },
+        { "type": "step", "settings": { "title": "Produkte & Konditionen abstimmen", "text": "Wir melden uns und sprechen gemeinsam durch, was verfügbar ist und zu welchen Konditionen." } },
+        { "type": "step", "settings": { "title": "Nachschub planen", "text": "Danach legen wir fest, wie und wie oft der nächste Nachschub laufen soll." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -4,15 +4,7 @@
     assign has_image = true
   endif
 -%}
-<section class="hero{% if has_image %} hero--split{% endif %}{% if section.settings.image_position == 'left' %} hero--reverse{% endif %}"{% unless has_image %} data-hero-intro{% endunless %}>
-  {%- unless has_image -%}
-    <svg class="hero__rings" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <circle class="r1" cx="100" cy="100" r="92"></circle>
-      <circle class="r2" cx="100" cy="100" r="72"></circle>
-      <circle class="r3" cx="100" cy="100" r="52"></circle>
-      <circle class="r4" cx="100" cy="100" r="32"></circle>
-    </svg>
-  {%- endunless -%}
+<section class="hero{% if has_image %} hero--split{% endif %}{% if section.settings.image_position == 'left' %} hero--reverse{% endif %}">
   <div class="container hero__grid">
     <div class="hero__content">
       {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
@@ -23,7 +15,7 @@
           <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--accent">{{ section.settings.button_label }}</a>
         {%- endif -%}
         {%- if section.settings.button2_label != blank -%}
-          <a href="{{ section.settings.button2_link | default: routes.collections_url }}" class="btn btn--outline">{{ section.settings.button2_label }}</a>
+          <a href="{{ section.settings.button2_link | default: pages['fuer-cafes'].url | default: routes.collections_url }}" class="btn btn--outline">{{ section.settings.button2_label }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -40,15 +32,15 @@
   "name": "Hero",
   "class": "section-hero",
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Dachzeile", "default": "Werkzeug für Home-Baristas" },
-    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Dein Espresso. Endlich so gut wie im Café." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Präzises Siebträger-Zubehör aus Edelstahl, Holz und Kupfer. Gemacht für jeden Morgen.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button 1 Text", "default": "Zum Shop" },
+    { "type": "text", "id": "kicker", "label": "Dachzeile", "default": "Kaffee & Zubehör aus Regensburg" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Guter Espresso beginnt an der Werkbank." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sorgfältig ausgewähltes Siebträger-Zubehör und Kaffee für zu Hause. Für Cafés in Regensburg und Umgebung sorgen wir zusätzlich dafür, dass am Tresen nie der Nachschub ausgeht.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button 1 Text", "default": "Kaffee & Zubehör entdecken" },
     { "type": "url", "id": "button_link", "label": "Button 1 Link", "info": "Leer = alle Produkte" },
-    { "type": "text", "id": "button2_label", "label": "Button 2 Text" },
-    { "type": "url", "id": "button2_link", "label": "Button 2 Link" },
+    { "type": "text", "id": "button2_label", "label": "Button 2 Text", "default": "Für Cafés in Regensburg" },
+    { "type": "url", "id": "button2_link", "label": "Button 2 Link", "info": "Leer = Seite „Für Cafés\" (Handle fuer-cafes), sonst alle Kategorien" },
     { "type": "header", "content": "Bild (optional)" },
-    { "type": "paragraph", "content": "Ohne Bild erscheint ein schlichtes Textfeld. Nur ein echtes Produktfoto einsetzen." },
+    { "type": "paragraph", "content": "Zeigt im ersten Bildschirm rechts eine Siebträger-Station bei der Arbeit. Ohne Bild erscheint ein schlichtes, zentriertes Textfeld. Nur ein echtes Foto einsetzen." },
     { "type": "image_picker", "id": "image", "label": "Bild" },
     { "type": "select", "id": "image_position", "label": "Bildposition", "options": [
       { "value": "right", "label": "Rechts" }, { "value": "left", "label": "Links" }

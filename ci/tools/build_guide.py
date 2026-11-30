@@ -9,18 +9,18 @@ def logo(name, color="espresso", cls=""):
     return s.replace("<svg ", f'<svg class="{cls}" ', 1)
 
 def mark_cc(cls=""):
-    s = logo("bildzeichen", "espresso", cls)
-    return s.replace('fill="#2B1D16"', 'fill="currentColor"')
+    s = logo("bildzeichen", "graphit", cls)
+    return s.replace('fill="#202322"', 'fill="currentColor"')
 
 def lockup_cc(name, cls=""):
-    return logo(name, "espresso", cls).replace('fill="#2B1D16"', 'fill="currentColor"')
+    return logo(name, "graphit", cls).replace('fill="#202322"', 'fill="currentColor"')
 
 COLORS = [
-    ("Espresso-Braun", "#2B1D16", "Hauptfarbe", "Text, Logo, dunkle Flächen, Footer", "on-dark"),
-    ("Crema-Beige", "#F3E9DC", "Hintergrund", "Flächen, Verpackung, Sektionen", ""),
-    ("Kupfer", "#B87333", "Akzent", "Buttons, Linien, Hervorhebungen – sparsam", "on-dark"),
-    ("Warmes Grau", "#8A817C", "Nebentext", "Bildunterschriften, Meta-Infos, Hilfstexte", "on-dark"),
-    ("Off-White", "#FBF8F4", "Grundfläche", "Seitenhintergrund, Text auf Espresso", ""),
+    ("Graphit", "#202322", "Hauptfarbe", "Text, Logo, dunkle Flächen, Footer", "on-dark"),
+    ("Weiß", "#FFFFFF", "Flächen", "Karten, Eingabefelder", ""),
+    ("Kobaltblau", "#2447D5", "Akzent", "Buttons, Linien, Hervorhebungen – sparsam", "on-dark"),
+    ("Nebentext-Grau", "#6A6E6D", "Nebentext", "Bildunterschriften, Meta-Infos, Hilfstexte", "on-dark"),
+    ("Creme", "#F4EFE7", "Grundfläche", "Seitenhintergrund, Text auf Graphit", ""),
 ]
 
 def rgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
@@ -52,9 +52,9 @@ for name, hx, role, use, cls in COLORS:
       </div>
     </div>'''
 
-pairs = [("#2B1D16", "#FBF8F4", "Espresso auf Off-White"), ("#2B1D16", "#F3E9DC", "Espresso auf Crema"),
-         ("#FBF8F4", "#2B1D16", "Off-White auf Espresso"), ("#FBF8F4", "#B87333", "Off-White auf Kupfer"),
-         ("#8A817C", "#FBF8F4", "Grau auf Off-White"), ("#B87333", "#2B1D16", "Kupfer auf Espresso")]
+pairs = [("#202322", "#F4EFE7", "Graphit auf Creme"), ("#202322", "#FFFFFF", "Graphit auf Weiß"),
+         ("#F4EFE7", "#202322", "Creme auf Graphit"), ("#FFFFFF", "#2447D5", "Weiß auf Kobaltblau"),
+         ("#6A6E6D", "#F4EFE7", "Grau auf Creme"), ("#2447D5", "#F4EFE7", "Kobaltblau auf Creme")]
 contrast_rows = ""
 for fg, bg, label in pairs:
     cr = contrast(fg, bg)
