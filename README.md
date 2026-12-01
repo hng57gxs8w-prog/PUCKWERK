@@ -5,13 +5,15 @@ Kaffee und Siebträger-Zubehör für Zuhause – und Nachschub für Cafés. *Gut
 ## Inhalt
 | Datei / Ordner | Was |
 |---|---|
-| `PUCKWERK-Shopify-Theme.zip` | Shopify-Theme 7.0 „Die Kaffeewerkbank“, fertig zum Hochladen |
+| `PUCKWERK-Shopify-Theme.zip` | Shopify-Theme 7.1 „Die Kaffeewerkbank“ (Espresso/Bernstein, fließende Verläufe auf dunklen Flächen), fertig zum Hochladen |
 | `theme/` | Quellcode des Themes (Online Store 2.0) |
 | `ci/vorschau-shop-startseite.png` | Vorschau der Startseite mit Beispielprodukten |
-| `PUCKWERK-CI.zip` | CI-Handbuch + alle Logo-Dateien zum Weitergeben |
-| `ci/PUCKWERK-CI-Handbuch.html` | Corporate-Design-Handbuch (im Browser öffnen, als PDF druckbar). Kapitel 08 „Shop-Startseite" zeigt den aktuellen Seitenaufbau von Theme 7.0. |
-| `ci/logos/` | Logos als SVG (Schrift in Pfade umgewandelt) und PNG, je in Graphit/Kobaltblau/Creme; `…-gravur-schwarz.svg` für Lasergravur. Ältere Espresso/Kupfer/Off-White-Dateien liegen aus Kompatibilität noch daneben. |
-| `ci/tools/` | Skripte, die Logos und Handbuch erzeugen |
+| `PUCKWERK-CI.zip` | CI-Handbuch (Version 2.0, Creme/Graphit/Kobaltblau) + alle Logo-Dateien zum Weitergeben – **historischer Stand**, siehe Hinweis unten |
+| `ci/PUCKWERK-CI-Handbuch.html` | Corporate-Design-Handbuch Version 2.0 (Creme/Graphit/Kobaltblau). Kapitel 08 zeigt den Seitenaufbau von Theme 7.0 – nicht mehr die aktuelle Farbwelt des Themes. |
+| `ci/PUCKWERK-CI-Handbuch-Amber.html` | Farbvariante Espresso/Bernstein, sonst gleicher Aufbau wie Version 2.0 – flache Flächenfarben, kein Verlauf. |
+| `ci/PUCKWERK-CI-Handbuch-Glossy.html` | Wie Amber, aber Cover und dunkle Kapitel mit fließendem Verlauf und metallischem Logo-Akzent. **Das entspricht dem aktuellen Stand des Shopify-Themes (7.1)** – Farben und Fußzeilen-/Für-Cafés-Verlauf sind 1:1 von hier übernommen. |
+| `ci/logos/` | Logos als SVG (Schrift in Pfade umgewandelt) und PNG. Aktuell (Theme 7.1): Espresso/Bernstein/Creme. Daneben aus Kompatibilität die Zwischenstände Graphit/Kobaltblau (Theme 7.0, Version-2.0-Handbuch) und ganz früh Kupfer/Off-White; `…-gravur-schwarz.svg` für Lasergravur. |
+| `ci/tools/` | Skripte, die Logos und die drei Handbuch-Varianten erzeugen (`build_guide.py` = Version 2.0, `build_guide_amber.py` = Amber, `build_guide_glossy.py` = Glossy) |
 | `werkbank/puckwerk-werkbank.html` | Eigenständiger, klickbarer Konzept-Entwurf von „Die Kaffeewerkbank“ (siehe eigener Abschnitt unten) – im Browser öffnen |
 | `werkbank/build.py` | Skript, das den Entwurf erzeugt |
 
@@ -33,6 +35,12 @@ Kaffee und Siebträger-Zubehör für Zuhause – und Nachschub für Cafés. *Gut
 7. Im Theme-Editor: Kollektionen für die Kategorie-Kacheln auswählen, Produktfotos hinterlegen. Ohne eigenes Foto zeigt die Kategorie-Kachel automatisch Shopifys neutrales Platzhalter-Symbol.
 8. **Beispieltexte prüfen:** Versandgrenze (49 €), Rückgabefrist usw. sind Platzhalter – an die echten Shop-Bedingungen anpassen. Alle Liefer-/Lagerangaben sind bewusst unkonkret gehalten, bis echte Zusagen vorliegen.
 9. Optional: Das **Werkwissen-Blog** ist weiterhin im Theme vorbereitet (Standard-Blog-Vorlage), steht aber nicht mehr in der Hauptnavigation – bei Bedarf einen Blog mit Handle `werkwissen` anlegen und selbst verlinken.
+
+## Version 7.1 (Farbwechsel: Bernstein statt Kobaltblau, fließende Verläufe)
+- **Akzentfarbe gewechselt:** Kobaltblau weicht Bernstein (`#A8581C`), Graphit weicht einem wärmeren Espresso-Braun (`#2B1D16`), das Nebentext-Grau ist jetzt warm statt kühl (`#776A5E`) – kein Blau mehr irgendwo im Theme. Entspricht der Palette aus dem CI-Handbuch „Amber“.
+- **Fußzeile und „Für Cafés“-Hero** haben jetzt einen fließenden, mehrschichtigen Verlauf statt einer flachen dunklen Fläche – dezent in der Fußzeile, kräftiger im Für-Cafés-Hero.
+- **Überschrift im Für-Cafés-Hero** mit metallischem Verlauf (Creme → Bernstein → Espresso) und Tiefenschatten statt einfarbigem Text – angelehnt an das CI-Handbuch „Glossy“.
+- Reine Farb-/Oberflächen-Auffrischung – Struktur, Navigation, Sortiment, Filter und Für-Cafés-Formular aus Version 7.0 bleiben unverändert.
 
 ## Version 7.0 „Die Kaffeewerkbank“ (komplette Umstellung: Farben, Formen, Sortiment)
 - **Neues Farb- und Formsystem:** Espresso/Crema/Kupfer weicht Creme/Graphit/Kobaltblau; runde Pillen-Buttons und Kreis-Kacheln weichen eckigen Karten (Radius 3 px). Einzige bewusste Ausnahme bleibt das runde Bildzeichen (der „Puck“) selbst.
@@ -68,11 +76,12 @@ Kaffee und Siebträger-Zubehör für Zuhause – und Nachschub für Cafés. *Gut
 - Bewegung nur da, wo sie etwas erklärt: Menü gleitet ein, Karte hat einen dezenten Hover. Bei „Bewegung reduzieren“ und ganz ohne JavaScript ist die Seite identisch nutzbar.
 
 ## Was das Theme aus der CI umsetzt
-- Die fünf CI-Farben (Graphit, Weiß, Kobaltblau, Nebentext-Grau, Creme); Graphit übernimmt Kopf- und Fußzeile-Kontrast dort, wo früher „Espresso tief“ stand
+- Die fünf CI-Farben (Espresso, Weiß, Bernstein, Nebentext-Grau, Creme); Espresso übernimmt Kopf- und Fußzeile-Kontrast
+- Dunkle Flächen (Fußzeile, Für-Cafés-Hero) mit fließendem Verlauf statt Flächenfarbe, wie im CI-Handbuch „Glossy“
 - Space Grotesk / Inter, **lokal im Theme** (keine Verbindung zu Google-Servern)
 - Eckige Karten und Flächen (Radius 3 px) statt Pillen/Kreisen – einzige Ausnahme: das runde Bildzeichen
 - Zurückhaltende Größen (Lesbarkeit und Produktraster vor großer Geste); Labels in Space Grotesk Versal
-- Logo als Vektor: Graphit in der hellen Kopfzeile, Creme in der dunklen Fußzeile; Favicon aus dem Bildzeichen
+- Logo als Vektor: Espresso in der hellen Kopfzeile, Creme in der dunklen Fußzeile; Favicon aus dem Bildzeichen
 - Tonalität: Du-Ansprache, kurze Texte, Fehlermeldungen im CI-Ton, keine unbelegten Liefer-/Service-Versprechen
 
 ## Geprüft

@@ -1,7 +1,8 @@
 {%- comment -%}
-  PUCKWERK – Design-Tokens „Die Kaffeewerkbank". Helle, eckige Oberfläche:
-  Kopfzeile und Inhalt hell (Creme), Fußzeile und einzelne Abschnitte dunkel
-  (Graphit), Kobaltblau als einziger Aktionsakzent.
+  PUCKWERK – Design-Tokens „Die Kaffeewerkbank" (Espresso/Bernstein). Helle, eckige
+  Oberfläche: Kopfzeile und Inhalt hell (Creme), Fußzeile und einzelne Abschnitte
+  dunkel (Espresso) mit fließendem Verlauf statt Flächenfarbe, Bernstein als
+  einziger Aktionsakzent.
   Schriften lokal im Theme: Space Grotesk (c) The Space Grotesk Project Authors,
   Inter (c) The Inter Project Authors – SIL Open Font License 1.1 (https://openfontlicense.org).
 {%- endcomment -%}
@@ -44,15 +45,15 @@
     --bg: {{ settings.color_cream }};
     --bg-rgb: {{ settings.color_cream | color_extract: 'red' }}, {{ settings.color_cream | color_extract: 'green' }}, {{ settings.color_cream | color_extract: 'blue' }};
     --surface: {{ settings.color_surface }};
-    --text: {{ settings.color_graphite }};
-    --text-rgb: {{ settings.color_graphite | color_extract: 'red' }}, {{ settings.color_graphite | color_extract: 'green' }}, {{ settings.color_graphite | color_extract: 'blue' }};
+    --text: {{ settings.color_espresso }};
+    --text-rgb: {{ settings.color_espresso | color_extract: 'red' }}, {{ settings.color_espresso | color_extract: 'green' }}, {{ settings.color_espresso | color_extract: 'blue' }};
     --muted: {{ settings.color_muted }};
-    --accent: {{ settings.color_blue }};
-    --accent-rgb: {{ settings.color_blue | color_extract: 'red' }}, {{ settings.color_blue | color_extract: 'green' }}, {{ settings.color_blue | color_extract: 'blue' }};
-    --accent-dark: {{ settings.color_blue | color_darken: 12 }};
+    --accent: {{ settings.color_amber }};
+    --accent-rgb: {{ settings.color_amber | color_extract: 'red' }}, {{ settings.color_amber | color_extract: 'green' }}, {{ settings.color_amber | color_extract: 'blue' }};
+    --accent-dark: {{ settings.color_amber | color_darken: 12 }};
     --accent-text: #FFFFFF;
-    --dark: {{ settings.color_graphite }};
-    --dark-rgb: {{ settings.color_graphite | color_extract: 'red' }}, {{ settings.color_graphite | color_extract: 'green' }}, {{ settings.color_graphite | color_extract: 'blue' }};
+    --dark: {{ settings.color_espresso }};
+    --dark-rgb: {{ settings.color_espresso | color_extract: 'red' }}, {{ settings.color_espresso | color_extract: 'green' }}, {{ settings.color_espresso | color_extract: 'blue' }};
     --on-dark: {{ settings.color_cream }};
     --on-dark-rgb: {{ settings.color_cream | color_extract: 'red' }}, {{ settings.color_cream | color_extract: 'green' }}, {{ settings.color_cream | color_extract: 'blue' }};
     --on-dark-2: rgba(var(--on-dark-rgb), .72);

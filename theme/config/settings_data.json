@@ -4,9 +4,9 @@
     "PUCKWERK": {
       "color_cream": "#F4EFE7",
       "color_surface": "#FFFFFF",
-      "color_graphite": "#202322",
-      "color_muted": "#6A6E6D",
-      "color_blue": "#2447D5",
+      "color_espresso": "#2B1D16",
+      "color_muted": "#776A5E",
+      "color_amber": "#A8581C",
       "page_width": 1200,
       "card_radius": 3
     }
